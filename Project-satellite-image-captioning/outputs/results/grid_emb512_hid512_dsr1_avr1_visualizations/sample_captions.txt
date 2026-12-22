@@ -1,0 +1,113 @@
+SAMPLE CAPTIONS FROM ANNOTATIONS
+======================================================================
+
+Image: 1.tif
+Split: train
+Captions:
+  1. There is a piece of farmland .
+  2. There is a piece of cropland .
+  3. It is a piece of farmland .
+  4. It is a piece of cropland .
+  5. Here is a piece of farmland .
+
+--------------------------------------------------
+
+Image: 2.tif
+Split: train
+Captions:
+  1. There is a piece of farmland .
+  2. There is a piece of cropland .
+  3. It is a piece of farmland .
+  4. It is a piece of cropland .
+  5. Here is a piece of farmland .
+
+--------------------------------------------------
+
+Image: 3.tif
+Split: train
+Captions:
+  1. There is a piece of farmland .
+  2. There is a piece of cropland .
+  3. It is a piece of farmland .
+  4. It is a piece of cropland .
+  5. Here is a piece of farmland .
+
+--------------------------------------------------
+
+Image: 4.tif
+Split: train
+Captions:
+  1. There is a piece of farmland .
+  2. There is a piece of cropland .
+  3. It is a piece of farmland .
+  4. It is a piece of cropland .
+  5. Here is a piece of farmland .
+
+--------------------------------------------------
+
+Image: 5.tif
+Split: train
+Captions:
+  1. There is a piece of farmland .
+  2. There is a piece of cropland .
+  3. It is a piece of farmland .
+  4. It is a piece of cropland .
+  5. Here is a piece of farmland .
+
+--------------------------------------------------
+
+Image: 6.tif
+Split: train
+Captions:
+  1. There is a piece of farmland .
+  2. There is a piece of cropland .
+  3. It is a piece of farmland .
+  4. It is a piece of cropland .
+  5. Here is a piece of farmland .
+
+--------------------------------------------------
+
+Image: 7.tif
+Split: train
+Captions:
+  1. There is a piece of farmland .
+  2. There is a piece of cropland .
+  3. It is a piece of farmland .
+  4. It is a piece of cropland .
+  5. Here is a piece of farmland .
+
+--------------------------------------------------
+
+Image: 8.tif
+Split: train
+Captions:
+  1. There is a piece of farmland .
+  2. There is a piece of cropland .
+  3. It is a piece of farmland .
+  4. It is a piece of cropland .
+  5. Here is a piece of farmland .
+
+--------------------------------------------------
+
+Image: 9.tif
+Split: train
+Captions:
+  1. There is a piece of farmland .
+  2. There is a piece of cropland .
+  3. It is a piece of farmland .
+  4. It is a piece of cropland .
+  5. Here is a piece of farmland .
+
+--------------------------------------------------
+
+Image: 10.tif
+Split: train
+Captions:
+  1. There is a piece of farmland .
+  2. There is a piece of cropland .
+  3. It is a piece of farmland .
+  4. It is a piece of cropland .
+  5. Here is a piece of farmland .
+
+--------------------------------------------------
+

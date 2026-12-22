@@ -1,0 +1,82 @@
+# =============================================================================
+# Configuration for: High-Resolution Remote Sensing Image Captioning Based on
+# Structured Attention (Zhao, Shi & Zou, IEEE TGRS 2022)
+#
+# This is the ONLY place run behavior is controlled. scripts/train.py,
+# scripts/evaluate.py, and scripts/main.py take no command-line arguments;
+# edit this file and rerun. Checkpoints/results/plots are named from the
+# `model`/`proposals`/`loss` settings below (see scripts/train.py's
+# build_run_name), so different configs never overwrite each other's
+# output -- e.g. "structured_N8_emb512_hid512_dsr1_avr1_best.pt".
+#
+# All paths below are RELATIVE to the project root (the directory that
+# contains this `config/` folder). Do not replace them with absolute paths.
+# =============================================================================
+
+paths:
+  raw_images_dir: "data/dataset/images/imgs"          # folder with the raw .jpg/.png images
+  annotations_file: "data/dataset/dataset.json"  # Karpathy-style split json (images/sentences/split)
+  cache_dir: "data/dataset/cache"                # where precomputed features + proposals are cached
+  checkpoints_dir: "models/saved_models"
+  vocab_file: "data/dataset/cache/vocab.json"
+  log_dir: "logs"
+
+run:
+  # The only two flags that change *what runs*, as opposed to *how the
+  # model behaves*. Everything below this section is a model/training
+  # hyperparameter, not a run-mode switch.
+  quick_test: false          # true -> 1 epoch on a handful of samples (see quick_test: below), for fast pipeline verification
+  also_train_baseline: true # true -> scripts/main.py additionally trains/evaluates the "grid" attention baseline for comparison (Table I/VIII style)
+
+dataset:
+  name: "ucm-captions"
+  image_size: 224              # images are resized to image_size x image_size before the encoder
+  max_caption_length: 30       # captions longer than this are truncated
+  min_word_freq: 2             # words rarer than this are mapped to <unk>
+  train_split: "train"
+  val_split: "val"
+  test_split: "test"
+
+proposals:
+  num_regions: 8               # N in the paper (Sec. III-C: best trade-off between accuracy/speed)
+  scale: 100                   # Felzenszwalb scale parameter (paper's selective-search "s")
+  sigma: 0.8                   # Felzenszwalb Gaussian smoothing sigma
+  min_size: 100                # Felzenszwalb minimum initial-segment size
+
+encoder:
+  backbone: "resnet50"
+  pretrained: true             # set false only if ImageNet weights can't be downloaded (e.g. offline grading box)
+  freeze: false                 # if true, ResNet-50 weights are frozen (see README for why)
+
+model:
+  feature_dim: 2048            # ResNet-50 Conv5 channel dimension
+  embedding_dim: 512           # word embedding dimension (P in Eq. 2)
+  attention_dim: 512           # hidden size of the attention MLP (Eq. 6)
+  hidden_dim: 512              # LSTM hidden size (paper: "one-layer LSTM with 512 hidden units")
+  attention_mode: "structured" # "structured" (proposed, N regions) or "grid" (baseline, uniform grid)
+
+loss:
+  use_dsr: true                # doubly stochastic regularization (Eq. 10)
+  use_avr: true                # attention variance regularization (Eq. 11)
+  beta: 1.0                    # DSR weight (paper: beta = 1)
+  gamma: 1.0                   # AVR weight (paper: gamma = 1)
+
+training:
+  batch_size: 64
+  num_epochs: 50                # paper uses 100; reduced given UCM-Captions' small size and project deadline
+  encoder_lr: 0.0001             # paper: 1e-4 (only relevant if encoder.freeze is false)
+  decoder_lr: 0.0004             # paper: 4e-4
+  grad_clip: 5.0
+  num_workers: 4
+  seed: 42
+  early_stopping_patience: 10
+
+inference:
+  beam_size: 5
+
+quick_test:
+  # Used when run.quick_test is true, so a TA can validate the whole
+  # pipeline in well under a minute on a handful of samples.
+  num_samples: 6
+  num_epochs: 1
+  batch_size: 2

@@ -1,0 +1,14 @@
+{
+  "grid_emb512_hid512_dsr1_avr1": {
+    "num_parameters": 12536627.0,
+    "flops": 3512212480.0,
+    "train_step_seconds": 0.053108042399981056,
+    "inference_images_per_second": 35.68773989879188
+  },
+  "structured_N8_emb512_hid512_dsr1_avr1": {
+    "num_parameters": 12536627.0,
+    "flops": 1017481216.0,
+    "train_step_seconds": 0.06837136419999297,
+    "inference_images_per_second": 55.691657303058555
+  }
+}
