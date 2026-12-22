@@ -41,19 +41,19 @@ Encoder and region-proposal time are not included, since both are precomputed. T
 
 (a) reference caption, (b) grid baseline, (c) structured attention. Words in red do not appear in the reference captions; many are still valid descriptions.
 
-![Qualitative comparison of captions](outputs\results\qualitative_grid_both_analyzed.png)
+![Qualitative comparison of captions](outputs/results/qualitative_grid_both_analyzed.png)
 
 ## Region proposals
 
 Input image followed by the 8 regions used as attention units. Region sizes are very uneven: one region often covers most of the image.
 
-![Region proposals](outputs\image.png.jpeg)
+![Region proposals](outputs/image.png.jpeg)
 
 ## Training curves
 
 | Grid (best epoch 46) | Structured (best epoch 5, stopped at 15) |
 |---|---|
-| ![Grid training curves](outputs\results\grid_emb512_hid512_dsr1_avr1_curves.png) | ![Structured training curves](outputs\results\structured_N8_emb512_hid512_dsr1_avr1_curves.png) |
+| ![Grid training curves](outputs/results/grid_emb512_hid512_dsr1_avr1_curves.png) | ![Structured training curves](outputs/results/structured_N8_emb512_hid512_dsr1_avr1_curves.png) |
 
 Loss values are **not comparable** between the two models because the DSR term grows with the number of regions. The grid loss turns negative because the AVR term is subtracted. The structured model's validation loss rises after epoch 5 while training loss keeps falling, which indicates overfitting.
 

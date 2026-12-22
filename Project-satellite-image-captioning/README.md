@@ -264,7 +264,7 @@ Test-set scores on UCM-Captions (CIDEr-D on its 0–10 scale):
 | Grid attention (baseline) | 50.76 | 68.76 | 58.68 | 2.2412 |
 | **Structured attention** | **53.20** | **72.73** | **60.97** | **2.2521** |
 
-![Qualitative comparison of captions](outputs\results\qualitative_grid_both_analyzed.png)
+![Qualitative comparison of captions](outputs/results/qualitative_grid_both_analyzed.png)
 
 Full metrics, computational cost, training curves and limitations are in [RESULTS.md](RESULTS.md).
 
