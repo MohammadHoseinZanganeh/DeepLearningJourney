@@ -90,7 +90,6 @@ Most projects provide project-specific setup and command instructions in their o
 - [Project 4 — RNN & ViT](Project04-RNN-ViT/homework_code/README.md)
 - [Project 5 — Speech & Optimization](Project05-Speech-and-Optimization/homework_code/README.md)
 - [Satellite Image Captioning](Project-satellite-image-captioning/README.md)
-- [Satellite Captioning Results](Project-satellite-image-captioning/RESULTS.md)
 
 ## License
 
